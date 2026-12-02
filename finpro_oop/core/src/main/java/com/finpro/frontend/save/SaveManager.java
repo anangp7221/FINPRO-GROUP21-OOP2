@@ -41,6 +41,8 @@ public class SaveManager {
         for (Stat s : Stat.values()) {
             data.put("stat." + s.name(), String.valueOf(p.getStat(s)));
         }
+        data.put("tie.for", String.valueOf(career.getTieFor()));
+        data.put("tie.against", String.valueOf(career.getTieAgainst()));
         data.put("record.matches", String.valueOf(r.getMatches()));
         data.put("record.wins", String.valueOf(r.getWins()));
         data.put("record.draws", String.valueOf(r.getDraws()));
@@ -101,6 +103,8 @@ public class SaveManager {
 
         Career career = new Career(player);
         career.restoreProgress(readInt(data, "week", 1, 100_000), readPlayTime(data));
+        career.restoreTie(readOptionalInt(data, "tie.for", 0, 1_000),
+                readOptionalInt(data, "tie.against", 0, 1_000));
         career.getRecord().restore(
                 readInt(data, "record.matches", 0, 1_000_000),
                 readInt(data, "record.wins", 0, 1_000_000),
@@ -159,6 +163,11 @@ public class SaveManager {
         } catch (NumberFormatException e) {
             throw new CorruptSaveException("Nilai '" + key + "' bukan angka: " + raw, e);
         }
+    }
+
+    /** Key baru yang boleh tidak ada (save lama dari sebelum fitur turnamen). */
+    private static int readOptionalInt(Map<String, String> data, String key, int min, int max) throws CorruptSaveException {
+        return data.containsKey(key) ? readInt(data, key, min, max) : 0;
     }
 
     private static double readPlayTime(Map<String, String> data) throws CorruptSaveException {

@@ -3,11 +3,13 @@ package com.finpro.frontend.match;
 import com.finpro.frontend.command.Command;
 import com.finpro.frontend.command.CommandHistory;
 import com.finpro.frontend.command.CommandResult;
+import com.finpro.frontend.command.DribbleCommand;
 import com.finpro.frontend.command.ShootCommand;
 import com.finpro.frontend.event.EventBus;
 import com.finpro.frontend.event.GameEventType;
 import com.finpro.frontend.model.Career;
 import com.finpro.frontend.model.MatchStats;
+import com.finpro.frontend.model.Player;
 import com.finpro.frontend.model.Stat;
 import java.util.List;
 import java.util.Random;
@@ -15,12 +17,14 @@ import java.util.Random;
 /**
  * Match turn-based. Alur dari UI:
  *   1. nextTurn()      -> TurnResult (PLAYER_CHANCE / OPPONENT_ATTACK / BREAK / FULL_TIME)
- *   2. kalau PLAYER_CHANCE: playerAct(PassCommand/ShootCommand), undoLast(), atau skipChance()
+ *   2. kalau PLAYER_CHANCE: playerAct(Pass/Shoot/DribbleCommand), undoLast(), atau skipChance()
  *   3. ulangi sampai isFinished()
  */
 public class Match {
     public static final int MINUTES_PER_TURN = 5;
     public static final int HALF_LENGTH = 45;
+    /** Energi minimal saat kick-off (ganti ke Player.MAX_ENERGY kalau mau selalu penuh). */
+    public static final int MIN_START_ENERGY = 70;
 
     private final Career career;
     private final Team home;
@@ -36,6 +40,7 @@ public class Match {
     private int actionsInChance;
     private int goalsBefore;
     private int assistsBefore;
+    private int shotBonus;
 
     public Match(Career career, Team home, Team away, Random random, EventBus bus) {
         this.career = career;
@@ -43,6 +48,11 @@ public class Match {
         this.away = away;
         this.random = random;
         this.bus = bus;
+
+        Player p = career.getPlayer();
+        int missing = MIN_START_ENERGY - p.getEnergy();
+        if (missing > 0) p.changeEnergy(missing);
+
         publish(GameEventType.MATCH_START, "Kick-off: " + home.getName() + " vs " + away.getName(), 0);
     }
 
@@ -64,7 +74,8 @@ public class Match {
             return result;
         }
         actionsInChance++;
-        if (command instanceof ShootCommand) {
+        // tembakan selesai, atau dribel gagal (bola hilang) -> peluang ditutup
+        if (command instanceof ShootCommand || (command instanceof DribbleCommand d && !d.won())) {
             closeChance(true);
         }
         return result;
@@ -88,6 +99,7 @@ public class Match {
 
     public boolean isFinished() { return state.isFinished(); }
     public boolean isAwaitingPlayer() { return awaitingPlayer; }
+    public boolean canUndo() { return awaitingPlayer && actionsInChance > 0; }
     public int getMinute() { return minute; }
     public MatchState getState() { return state; }
     public Team getHome() { return home; }
@@ -95,6 +107,8 @@ public class Match {
     public Career getCareer() { return career; }
     public CommandHistory getHistory() { return history; }
     public List<String> getActionLog() { return history.getLog(); }
+    public int getShotBonus() { return shotBonus; }
+    public void addShotBonus(int n) { shotBonus += n; }
 
     public String scoreLine() {
         return home.getName() + " " + home.getGoals() + " - " + away.getGoals() + " " + away.getName();
@@ -119,17 +133,19 @@ public class Match {
         MatchStats ms = career.getMatchStats();
         awaitingPlayer = true;
         actionsInChance = 0;
+        shotBonus = 0;
         goalsBefore = ms.getGoals();
         assistsBefore = ms.getAssists();
-        String text = "Peluang untuk " + home.getName() + "! Umpan, tembak, atau lepas.";
+        String text = "Peluang untuk " + home.getName() + "! Umpan, tembak, dribel, atau lepas.";
         publish(GameEventType.PLAYER_CHANCE, text, 0);
         return new TurnResult(minute, TurnType.PLAYER_CHANCE, text);
     }
 
     TurnResult resolveOpponentAttack() {
         int stamina = career.getPlayer().getStat(Stat.STAMINA);
+        int defending = career.getPlayer().getStat(Stat.DEFENDING);
         int chance = clamp(away.getStrategy().scoreChance()
-                - home.getStrategy().defenseRating() - stamina / 10, 5, 90);
+                - home.getStrategy().defenseRating() - (stamina + defending) / 20, 5, 90);
         boolean goal = random.nextInt(100) < chance;
         String text;
         if (goal) {
@@ -169,6 +185,7 @@ public class Match {
         ms.setPendingPass(false);
         awaitingPlayer = false;
         actionsInChance = 0;
+        shotBonus = 0;
         state.onTurnClosed(this);
     }
 
