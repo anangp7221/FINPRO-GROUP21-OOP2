@@ -1,69 +1,35 @@
 package com.finpro.frontend;
 
-import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Screen;
-import com.finpro.frontend.app.GameSession;
-import com.finpro.frontend.screen.MenuScreen;
-import com.finpro.frontend.ui.Art;
-import com.finpro.frontend.ui.Ui;
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.ScreenUtils;
 
-/** Entry point aplikasi libGDX yang mengelola resource UI, art, sesi, dan navigasi layar. */
-public class Main extends Game {
-    private Ui ui;
-    private Art art;
-    private GameSession session;
+/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
+public class Main extends ApplicationAdapter {
+    private SpriteBatch batch;
+    private Texture image;
 
     @Override
     public void create() {
-        ui = new Ui();
-        art = new Art();
-        session = new GameSession();
-        showMenu();
-    }
-
-    public Ui getUi() {
-        return ui;
-    }
-
-    public Art getArt() {
-        return art;
-    }
-
-    public GameSession getSession() {
-        return session;
-    }
-
-    public void showMenu() {
-        switchScreen(new MenuScreen(this));
-    }
-
-    public void showCareer() {
-        // Aktifkan baris di bawah setelah CareerScreen dibuat:
-        // switchScreen(new CareerScreen(this));
-    }
-
-    public void switchScreen(Screen next) {
-        Screen previous = getScreen();
-        setScreen(next);
-        if (previous != null && previous != next) {
-            previous.dispose();
-        }
+        batch = new SpriteBatch();
+        image = new Texture("libgdx.png");
     }
 
     @Override
+    public void render() {
+        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
+        batch.begin();
+        batch.draw(image, 140, 210);
+        batch.end();
+    }
+
+
+    @Override
     public void dispose() {
-        Screen current = getScreen();
-        setScreen(null);
-        if (current != null) {
-            current.dispose();
-        }
-        if (art != null) {
-            art.dispose();
-            art = null;
-        }
-        if (ui != null) {
-            ui.dispose();
-            ui = null;
-        }
+        batch.dispose();
+        image.dispose();
     }
 }

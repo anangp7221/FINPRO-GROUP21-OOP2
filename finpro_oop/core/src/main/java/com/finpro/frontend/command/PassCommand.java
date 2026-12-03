@@ -8,27 +8,17 @@ import java.util.Random;
 
 public class PassCommand implements Command {
     static final int ENERGY_COST = 5;
-    /** Bonus dasar peluang umpan (biar stat awal 50 gak terlalu sulit). */
-    public static final int EASE = 20;
-    public static final int MAX_CHANCE = 95;
 
     private final Career career;
     private final Random random;
-    /** Pengurang peluang sukses (risiko umpan terpotong lawan). */
-    private final int penalty;
 
     private int appliedEnergy;
     private int passAdded;
     private boolean previousPending;
 
     public PassCommand(Career career, Random random) {
-        this(career, random, 0);
-    }
-
-    public PassCommand(Career career, Random random, int penalty) {
         this.career = career;
         this.random = random;
-        this.penalty = penalty;
     }
 
     @Override
@@ -39,8 +29,6 @@ public class PassCommand implements Command {
         return career.getPlayer().getEnergy() >= ENERGY_COST;
     }
 
-    public boolean succeeded() { return passAdded == 1; }
-
     @Override
     public String execute() {
         Player p = career.getPlayer();
@@ -49,8 +37,7 @@ public class PassCommand implements Command {
         appliedEnergy = p.changeEnergy(-ENERGY_COST);
         previousPending = ms.isPendingPass();
 
-        int chance = Math.min(MAX_CHANCE, p.getStat(Stat.PASSING) + EASE - penalty);
-        boolean success = random.nextInt(100) < chance;
+        boolean success = random.nextInt(100) < p.getStat(Stat.PASSING);
         passAdded = success ? 1 : 0;
         ms.addPasses(passAdded);
         ms.setPendingPass(success);

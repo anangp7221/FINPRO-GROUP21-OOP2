@@ -6,7 +6,7 @@ import com.finpro.frontend.model.Stat;
 
 public class TrainCommand implements Command {
     static final int ENERGY_COST = 20;
-    static final int GAIN = 3;
+    static final int GAIN = 2;
 
     private final Career career;
     private final Stat stat;
