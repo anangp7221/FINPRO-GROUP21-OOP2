@@ -38,7 +38,6 @@ public class Career {
     public void nextWeek() { week++; }
     public void addPlayTime(float dt) { playTimeSeconds += dt; }
 
-    /** Dipakai SaveManager waktu load. */
     public void restoreProgress(int week, double playTimeSeconds) {
         this.week = Math.max(1, week);
         this.playTimeSeconds = Math.max(0, playTimeSeconds);

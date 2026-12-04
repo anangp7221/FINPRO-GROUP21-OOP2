@@ -11,7 +11,6 @@ import com.finpro.frontend.ui.UiButton;
 import com.finpro.frontend.ui.UiLayout;
 import com.finpro.frontend.ui.UiLayout.EndLayout;
 
-/** Akhir karier: juara atau tersingkir, lengkap dengan ringkasan statistik. */
 public class EndScreen extends BaseScreen {
     private final boolean champion;
     private final String title;

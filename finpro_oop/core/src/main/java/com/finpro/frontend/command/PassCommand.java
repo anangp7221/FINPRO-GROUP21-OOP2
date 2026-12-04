@@ -8,13 +8,11 @@ import java.util.Random;
 
 public class PassCommand implements Command {
     static final int ENERGY_COST = 5;
-    /** Bonus dasar peluang umpan (biar stat awal 50 gak terlalu sulit). */
     public static final int EASE = 20;
     public static final int MAX_CHANCE = 95;
 
     private final Career career;
     private final Random random;
-    /** Pengurang peluang sukses (risiko umpan terpotong lawan). */
     private final int penalty;
 
     private int appliedEnergy;

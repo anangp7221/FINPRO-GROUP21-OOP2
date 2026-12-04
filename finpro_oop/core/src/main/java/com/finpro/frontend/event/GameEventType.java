@@ -7,13 +7,13 @@ public enum GameEventType {
     PLAYER_ASSIST,
     TEAM_GOAL,
     GOAL_CONCEDED,
-    HALF_TIME,   // value = selisih skor (home - away)
-    FULL_TIME,   // value = 1 menang, 0 seri, -1 kalah
+    HALF_TIME,
+    FULL_TIME,
     STAT_CHANGED,
-    ROUND_INTRO, // value = index ronde (0..4)
-    LEG_WON,     // leg pertama menang, value = index ronde
-    LEG_LOST,    // leg pertama kalah, value = index ronde
-    TIE_WON,     // lolos, value = index ronde
-    TIE_LOST,    // tersingkir, value = index ronde
+    ROUND_INTRO,
+    LEG_WON,
+    LEG_LOST,
+    TIE_WON,
+    TIE_LOST,
     STORY_SCENE
 }

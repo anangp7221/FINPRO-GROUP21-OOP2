@@ -76,7 +76,6 @@ public class GameManager {
         }
     }
 
-    /** Tidak pernah melempar exception: kalau gagal, karier yang sedang berjalan tidak berubah. */
     public CommandResult loadCareer() {
         try {
             career = saveManager.load(savePath);
@@ -95,7 +94,6 @@ public class GameManager {
             Files.move(savePath, savePath.resolveSibling(savePath.getFileName() + ".corrupt"),
                     StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException ignored) {
-            // gagal memindahkan bukan alasan untuk crash
         }
     }
 }

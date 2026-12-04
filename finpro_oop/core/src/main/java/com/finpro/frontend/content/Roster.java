@@ -4,7 +4,6 @@ import com.finpro.frontend.match.ScaledStrategy;
 import com.finpro.frontend.match.Tactic;
 import java.util.List;
 
-/** Nama klub, karakter, dan lawan tiap fase. Ganti isinya di sini kalau mau ubah karakter/lawan. */
 public final class Roster {
     public static final String CLUB = "Liverpool";
     public static final String COACH = "Coach Bima";
@@ -21,7 +20,6 @@ public final class Roster {
 
     private Roster() { }
 
-    /** stageIndex: 0 = perempat final, 1 = semi final, 2 = final. */
     public static Opponent opponentFor(int stageIndex) {
         return OPPONENTS.get(stageIndex);
     }

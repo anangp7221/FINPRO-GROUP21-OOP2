@@ -1,16 +1,8 @@
 package com.finpro.frontend.ui;
 
-/**
- * SEMUA posisi, ukuran, dan nama file gambar UI ada di sini.
- * Koordinat virtual 1280x720, titik (0,0) di KIRI BAWAH (y naik ke atas).
- * Selesai menggambar dan ukurannya beda? Ubah angkanya di sini saja, layar lain tidak perlu disentuh.
- *
- * Nama gambar = path di assets/images/ tanpa ".png". Contoh "ui/panel_header" -> assets/images/ui/panel_header.png
- */
 public final class UiLayout {
     private UiLayout() { }
 
-    /** Persegi panjang: x,y = pojok kiri bawah. */
     public record R(float x, float y, float w, float h) {
         public float right() { return x + w; }
         public float top() { return y + h; }
@@ -20,25 +12,25 @@ public final class UiLayout {
 
     public static R at(float x, float y, Size s) { return new R(x, y, s.w(), s.h()); }
 
-    // ---------- ukuran standar tombol (gambar tombol digambar persis segini) ----------
+    // ---------- ukuran standar tombol  ----------
     public static final Size LARGE = new Size(400, 80);
     public static final Size MEDIUM = new Size(340, 60);
     public static final Size SMALL = new Size(200, 60);
     public static final Size CHOICE = new Size(1200, 64);
 
-    // ---------- nama skin tombol (tiap skin: _normal wajib; _hover, _disabled, _selected opsional) ----------
+    // ---------- nama skin tombol  ----------
     public static final String BTN_LARGE = "ui/btn_large";
     public static final String BTN_MEDIUM = "ui/btn_medium";
     public static final String BTN_SMALL = "ui/btn_small";
     public static final String BTN_CHOICE = "ui/btn_choice";
 
-    // ---------- bar (stat / energi) ----------
+    // ---------- bar ----------
     public static final String BAR_FRAME = "ui/bar_frame";
     public static final String BAR_FILL_PASSING = "ui/bar_fill_passing";
     public static final String BAR_FILL_SHOOTING = "ui/bar_fill_shooting";
     public static final String BAR_FILL_STAMINA = "ui/bar_fill_stamina";
     public static final String BAR_FILL_ENERGY = "ui/bar_fill_energy";
-    /** Jarak (px) isi bar dari tepi frame bar. */
+
     public static final float BAR_INSET = 2f;
 
     // ---------- gambar yang dipakai beberapa layar ----------
@@ -96,7 +88,6 @@ public final class UiLayout {
 
         public static final R ENERGY_BAR = new R(330, 205, 200, 16);
 
-        /** Area lapangan: 105x68 m diregangkan ke kotak ini. */
         public static final R PITCH = new R(40, 235, 900, 300);
 
         public static final R NEXT = at(290, 45, LARGE);

@@ -1,9 +1,5 @@
 package com.finpro.frontend.match;
 
-/**
- * Strategi lawan yang lebih kuat/lemah dari Tactic dasarnya.
- * Contoh Strategy pattern dengan class sendiri (bukan enum): tinggal implement MatchStrategy.
- */
 public class ScaledStrategy implements MatchStrategy {
     private final Tactic base;
     private final int scoreBonus;

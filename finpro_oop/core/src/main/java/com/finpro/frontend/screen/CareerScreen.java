@@ -16,7 +16,6 @@ import com.finpro.frontend.ui.UiButton;
 import com.finpro.frontend.ui.UiLayout;
 import com.finpro.frontend.ui.UiLayout.CareerLayout;
 
-/** Layar antar pertandingan: latihan, pilih taktik, simpan, lalu main. */
 public class CareerScreen extends BaseScreen {
     private static final String[] BAR_FILLS = {
         UiLayout.BAR_FILL_PASSING, UiLayout.BAR_FILL_SHOOTING, UiLayout.BAR_FILL_STAMINA

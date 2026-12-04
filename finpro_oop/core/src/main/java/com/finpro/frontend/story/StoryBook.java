@@ -5,12 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- Cara nambah scene: add(new StoryScene(id, speaker, teks, pilihan)).
- * Format pilihan: StoryChoice.of(label, teksHasil, idSceneBerikutnya /* null = selesai *\/)
- *                  .withStat(Stat.X, +n).withEnergy(+/-n).requiring(Stat.X, minimal)
- * Pemicu scene ada di StoryManager.onEvent().
- */
 public class StoryBook {
     public static final String INTRO_QF = "INTRO_QF";
     public static final String INTRO_SF = "INTRO_SF";

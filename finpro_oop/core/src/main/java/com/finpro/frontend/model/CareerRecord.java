@@ -1,6 +1,5 @@
 package com.finpro.frontend.model;
 
-/** Statistik karier jangka panjang (disimpan ke file). Di-update lewat Observer. */
 public class CareerRecord {
     private int matches, wins, draws, losses, goals, assists;
 

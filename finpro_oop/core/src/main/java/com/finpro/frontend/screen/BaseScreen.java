@@ -12,7 +12,6 @@ import com.finpro.frontend.ui.UiButton;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Kerangka semua layar: siklus update, gambar, dan klik tombol. */
 public abstract class BaseScreen implements Screen {
     protected final Main app;
     protected final Ui ui;
@@ -33,10 +32,8 @@ public abstract class BaseScreen implements Screen {
         return b;
     }
 
-    /** Logika per frame (refresh teks/status tombol). */
     protected void update(float dt) { }
 
-    /** Gambar latar, panel, dan teks (di antara ui.begin() dan ui.end()). */
     protected abstract void draw();
 
     @Override
@@ -47,7 +44,7 @@ public abstract class BaseScreen implements Screen {
             for (UiButton b : new ArrayList<>(buttons)) {
                 if (b.visible && b.enabled && b.contains(p)) {
                     b.click();
-                    return; // layar mungkin sudah berganti
+                    return;
                 }
             }
         }

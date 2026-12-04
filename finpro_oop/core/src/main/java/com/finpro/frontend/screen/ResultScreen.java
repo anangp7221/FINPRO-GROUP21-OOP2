@@ -11,7 +11,6 @@ import com.finpro.frontend.ui.UiLayout;
 import com.finpro.frontend.ui.UiLayout.ResultLayout;
 import java.util.List;
 
-/** Hasil pertandingan: skor, agregat, adu penalti (bila ada), dan hasil tie. */
 public class ResultScreen extends BaseScreen {
     private final TieOutcome outcome;
     private final Round round;

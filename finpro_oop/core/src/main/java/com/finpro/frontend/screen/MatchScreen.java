@@ -41,7 +41,6 @@ public class MatchScreen extends BaseScreen {
             new Color(0.98f, 0.80f, 0.25f, 1f), new Color(1f, 1f, 1f, 1f), new Color(0.95f, 0.35f, 0.45f, 1f),
             new Color(0.30f, 0.75f, 1f, 1f), new Color(0.45f, 0.90f, 0.45f, 1f), new Color(0.80f, 0.45f, 1f, 1f)};
 
-    /** Satu keping confetti (koordinat virtual layar). */
     private static final class Particle {
         float x, y, vx, vy, life;
         Color color;
@@ -73,7 +72,6 @@ public class MatchScreen extends BaseScreen {
         this.round = session.getTournament().roundAt(session.getLastRoundIndex());
         this.lastText = match.getMinute() == 0 ? "Peluit kick-off dibunyikan!" : "Pertandingan berlanjut.";
 
-        // MULAI BABAK KEDUA labelnya berubah, jadi pakai skin umum (tanpa gambar khusus)
         next = add(new UiButton("LANJUT", UiLayout.BTN_LARGE, MatchLayout.NEXT, this::advance));
         finish = add(new UiButton("PELUIT AKHIR", UiLayout.BTN_LARGE, "match_finish", MatchLayout.NEXT, app::afterMatch));
         pass = add(new UiButton("UMPAN (-5)", UiLayout.BTN_SMALL, "match_pass", MatchLayout.PASS,
@@ -93,7 +91,6 @@ public class MatchScreen extends BaseScreen {
 
     // ---------- aksi ----------
 
-    /** Dipakai tombol MULAI BABAK KEDUA: maju sampai ada kejadian penting. */
     private void advance() {
         boolean wasHalf = match.getState() instanceof HalfTimeState;
         int guard = 0;
@@ -109,7 +106,6 @@ public class MatchScreen extends BaseScreen {
         checkStory();
     }
 
-    /** Satu turn otomatis. */
     private void playTurn() {
         int awayBefore = match.getAway().getGoals();
         TurnResult tr = match.nextTurn();
@@ -140,7 +136,6 @@ public class MatchScreen extends BaseScreen {
         if (act(c).success()) pitch.userDribble(c.won());
     }
 
-    /** Dipanggil saat rekan setim (indeks 1..10, bukan USER) diklik pada mode pilih target. */
     private void passTo(int target) {
         pickingTarget = false;
         PassCommand c = new PassCommand(career, random, pitch.passRisk(target));
@@ -329,7 +324,7 @@ public class MatchScreen extends BaseScreen {
         ui.text(ui.small, "KEJADIAN", 975, 590, Ui.GRAY);
         List<String> log = session.getManager().getEventLog().last(12);
         float y = 565;
-        // gambar dari yang terbaru supaya kejadian terakhir selalu terlihat, lalu susun ke bawah
+
         ArrayList<String> shown = new ArrayList<>();
         float used = 0;
         for (int i = log.size() - 1; i >= 0; i--) {
@@ -366,7 +361,6 @@ public class MatchScreen extends BaseScreen {
 
     private float py(float y) { return MatchLayout.PITCH.y() + y / PitchSim.H * MatchLayout.PITCH.h(); }
 
-    /** Indeks rekan setim (bukan kiper, bukan AMF kita) di bawah mouse, atau -1. */
     private int hoverTarget(Vector2 m) {
         for (int i = 1; i < 11; i++) {
             if (i == PitchSim.USER) continue;

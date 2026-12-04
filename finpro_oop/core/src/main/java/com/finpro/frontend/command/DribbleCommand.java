@@ -8,9 +8,7 @@ import java.util.Random;
 
 public class DribbleCommand implements Command {
     static final int ENERGY_COST = 8;
-    /** Bonus peluang tembakan kalau dribel lolos. */
     static final int SHOT_BONUS = 10;
-    /** Bonus dasar peluang dribel (biar stat awal 50 gak terlalu sulit). */
     static final int EASE = 20;
     static final int MAX_CHANCE = 90;
 

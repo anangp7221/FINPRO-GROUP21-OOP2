@@ -13,7 +13,6 @@ public class HalfTimeState implements MatchState {
                 m.getHome().getGoals() - m.getAway().getGoals());
     }
 
-    /** Selama turun minum, UI boleh ganti strategi: match.getHome().setStrategy(...). */
     @Override
     public TurnResult onTurn(Match m) {
         Player p = m.getCareer().getPlayer();

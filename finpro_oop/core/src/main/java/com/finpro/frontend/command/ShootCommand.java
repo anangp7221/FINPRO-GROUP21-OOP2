@@ -8,15 +8,12 @@ import java.util.Random;
 
 public class ShootCommand implements Command {
     static final int ENERGY_COST = 10;
-    /** Bonus peluang gol kalau tembakan didahului umpan yang berhasil di peluang yang sama. */
     static final int PASS_BONUS = 10;
-    /** Peluang dasar gol = stat SHOOTING x SHOT_FACTOR (stat 50 jadi 33%). */
     static final double SHOT_FACTOR = 0.65;
     static final int MAX_CHANCE = 95;
 
     private final Career career;
     private final Random random;
-    /** Bonus tambahan (misal dari dribel yang lolos). */
     private final int bonus;
 
     private int appliedEnergy;

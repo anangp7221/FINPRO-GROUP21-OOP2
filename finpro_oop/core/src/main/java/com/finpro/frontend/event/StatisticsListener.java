@@ -3,7 +3,6 @@ package com.finpro.frontend.event;
 import com.finpro.frontend.model.CareerRecord;
 import java.util.function.Supplier;
 
-/** Update CareerRecord otomatis dari event, tanpa Match tahu soal statistik. */
 public class StatisticsListener implements GameEventListener {
     private final Supplier<CareerRecord> recordSupplier;
 

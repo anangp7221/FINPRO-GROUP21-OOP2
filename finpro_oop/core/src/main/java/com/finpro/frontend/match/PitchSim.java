@@ -6,15 +6,12 @@ import com.badlogic.gdx.math.Vector2;
 import java.util.ArrayDeque;
 import java.util.Random;
 
-/** Simulasi visual lapangan 11 vs 11. Murni tampilan: hasil aksi tetap ditentukan Match/Command. */
 public class PitchSim {
     public static final float W = 105f, H = 68f;
     public static final int USER = 8;   // AMF milik pemain (home 0..10, away 11..21)
     private static final float RUN = 8f, PRESS = 9f, CARRY = 3.5f, USER_RUN = 7f, BALL = 30f;
     private static final float KICKOFF_RUN = 24f, KICKOFF_PAUSE = 1.6f;
-    /** Lama selebrasi gol (detik) sebelum semua balik ke posisi kick-off. */
     private static final float CELEBRATE = 1.8f;
-    /** 4-2-3-1, home menyerang ke kanan. Away dicerminkan. Indeks 8 = AMF pemain. */
     private static final float[][] FORM = {
             {.05f, .5f}, {.25f, .15f}, {.22f, .38f}, {.22f, .62f}, {.25f, .85f},
             {.40f, .35f}, {.40f, .65f}, {.62f, .2f}, {.68f, .5f}, {.62f, .8f}, {.80f, .5f}};
@@ -36,12 +33,12 @@ public class PitchSim {
     // selebrasi gol
     private float celebrateTimer, celebX, celebY;
     private boolean celebrateHome;
-    private int goalEvent;   // 0 = tidak ada, 1 = tim kita cetak gol, 2 = lawan cetak gol
+    private int goalEvent;
 
     public PitchSim(Random random) {
         this.random = random;
         for (int i = 0; i < 22; i++) pos[i] = new Vector2();
-        beginKickoff(true, true, false);   // awal match: tim kita kick-off
+        beginKickoff(true, true, false);
     }
 
     // ---------- untuk renderer ----------
@@ -49,17 +46,14 @@ public class PitchSim {
     public Vector2 getBall() { return ball; }
     public boolean isHome(int i) { return i < 11; }
     public boolean isUserReady() { return mode == Mode.USER_HOLD; }
-    /** true selama bola di titik tengah / selebrasi menunggu kick-off (MatchScreen menahan turn berikutnya). */
     public boolean isKickoff() { return mode == Mode.KICKOFF; }
 
-    /** Ambil kejadian gol (sekali saja): 0 = tidak ada, 1 = tim kita cetak gol, 2 = lawan cetak gol. */
     public int pollGoal() {
         int g = goalEvent;
         goalEvent = 0;
         return g;
     }
 
-    /** Risiko umpan ke teman (0..15): makin dekat lawan ke jalur umpan, makin besar. */
     public int passRisk(int target) {
         float min = 99f;
         for (int i = 11; i < 22; i++) {
@@ -70,10 +64,8 @@ public class PitchSim {
     }
 
     // ---------- hook dari MatchScreen ----------
-    /** Mulai kick-off (dipakai saat babak kedua dimulai). */
     public void kickoff(boolean homeKicks) { beginKickoff(homeKicks, false, false); }
 
-    /** Hentikan permainan (turun minum / peluit akhir): bola ke tengah, semua balik ke posisi awal dan diam. */
     public void hold() {
         mode = Mode.HOLD;
         route.clear();
@@ -87,14 +79,12 @@ public class PitchSim {
         holder = USER;
         pendingHolder = -1;
         Vector2 p = pos[USER];
-        // AMF lari ke zona serang sambil menerima bola
         userGoal = new Vector2(MathUtils.clamp(p.x + 6f, 60f, 82f), MathUtils.clamp(p.y, 18f, 50f));
         go(Mode.USER_HOLD, -1, pos[USER]);   // referensi live ke AMF
     }
 
     public void userPass(int t, boolean ok) {
         Vector2 mid = pos[USER].cpy().lerp(pos[t], 0.5f);
-        // sukses: bola ke teman lalu balik (wall pass). gagal: bola lepas setengah jalan lalu balik
         go(Mode.USER_HOLD, -1, ok ? pos[t] : mid, pos[USER]);
     }
 
@@ -120,7 +110,6 @@ public class PitchSim {
         }
     }
 
-    /** Bola dilepas ke rekan setim. goal = true kalau rekan setim akhirnya mencetak gol. */
     public void userRelease(boolean goal) {
         userGoal = null;
         int t = nearestOutfield(USER, 0, 11);
@@ -187,7 +176,6 @@ public class PitchSim {
         }
     }
 
-    /** Posisi kick-off: formasi di setengah lapangan sendiri, penendang di titik tengah. */
     private Vector2 kickoffPos(int i) {
         boolean home = i < 11;
         float[] f = FORM[i % 11];
@@ -198,7 +186,6 @@ public class PitchSim {
         return tmp.set(x, y);
     }
 
-    /** Dua pemain tim yang sedang bertahan yang paling dekat bola akan menekan. */
     private void findPressers() {
         int lo = holder < 11 ? 11 : 0;
         int a = -1, b = -1;
@@ -216,13 +203,12 @@ public class PitchSim {
         for (int i = 0; i < 22; i++) {
             if (mode == Mode.KICKOFF || mode == Mode.HOLD) {
                 if (mode == Mode.KICKOFF && celebrateTimer > 0 && (i < 11) == celebrateHome && i % 11 != 0) {
-                    // tim yang mencetak gol berlari menyerbu gawang buat selebrasi
                     float ang = i * 1.7f;
                     float tx = celebX + (celebrateHome ? -9f : 9f) + MathUtils.cos(ang) * 4f;
                     float ty = MathUtils.clamp(celebY + MathUtils.sin(ang) * 8f, 4f, H - 4f);
                     step(pos[i], tmp.set(tx, ty), 20f * dt);
                 } else {
-                    step(pos[i], kickoffPos(i), KICKOFF_RUN * dt);   // semua balik ke posisi awal
+                    step(pos[i], kickoffPos(i), KICKOFF_RUN * dt);
                 }
                 continue;
             }
@@ -251,7 +237,6 @@ public class PitchSim {
         return tmp;
     }
 
-    /** Posisi ideal pemain i: formasi + geser ke arah bola + naik/turun sesuai penguasaan bola. */
     private Vector2 target(int i) {
         boolean home = i < 11;
         boolean gk = i % 11 == 0;
@@ -265,7 +250,7 @@ public class PitchSim {
         if (gk) {
             x += (ball.x - W / 2) * 0.08f;
         } else {
-            x += dir * (mine ? 14f : -3f);                      // tim yang menyerang naik lebih jauh
+            x += dir * (mine ? 14f : -3f);
             x += (ball.x - W / 2) * (i == USER ? 0.1f : 0.3f);
             y += (ball.y - y) * 0.15f;
         }
@@ -273,7 +258,6 @@ public class PitchSim {
         y += MathUtils.cos(time * 0.7f + i * 2f) * 3f * calm;
         if (i == USER) x = Math.max(x, W * 0.58f);
 
-        // AMF lu pegang bola: winger dan striker lari ke depan bola jadi opsi umpan
         if (mode == Mode.USER_HOLD && home && (i == 7 || i == 9 || i == 10)) {
             x = Math.max(x, ball.x + (i == 10 ? 16f : 10f));
         }
@@ -284,7 +268,7 @@ public class PitchSim {
         int base = holder < 11 ? 0 : 11;
         float dir = base == 0 ? 1f : -1f;
         if (random.nextInt(100) < 12) {
-            int t = (base == 0 ? 11 : 0) + 1 + random.nextInt(10);   // umpan terpotong -> penguasaan pindah
+            int t = (base == 0 ? 11 : 0) + 1 + random.nextInt(10);
             go(Mode.PLAY, t, pos[t]);
             return;
         }
@@ -295,7 +279,7 @@ public class PitchSim {
             float d = pos[t].dst(pos[holder]);
             if (d > 34f || d < 6f) continue;
             boolean backward = (pos[t].x - pos[holder].x) * dir < -4f;
-            if (backward && random.nextInt(100) < 70) continue;      // lebih suka umpan ke depan
+            if (backward && random.nextInt(100) < 70) continue;
             best = t;
             break;
         }
@@ -320,8 +304,8 @@ public class PitchSim {
     }
 
     private void arrive() {
-        if (after == Mode.KICKOFF) {          // bola masuk gawang -> gol + selebrasi + kick-off
-            celebrateHome = !nextKickHome;    // yang kick-off adalah tim yang kebobolan
+        if (after == Mode.KICKOFF) {
+            celebrateHome = !nextKickHome;
             celebX = ball.x;
             celebY = ball.y;
             goalEvent = celebrateHome ? 1 : 2;
@@ -343,7 +327,6 @@ public class PitchSim {
         else p.add((to.x - p.x) / dist * d, (to.y - p.y) / dist * d);
     }
 
-    /** Pemain terdekat dari 'from' di indeks lo..hi-1, kiper dan 'from' dilewati. */
     private int nearestOutfield(int from, int lo, int hi) {
         int best = -1;
         float bd = Float.MAX_VALUE;

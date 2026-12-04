@@ -17,7 +17,6 @@ import com.finpro.frontend.tournament.TieOutcome;
 import com.finpro.frontend.tournament.Tournament;
 import java.util.Random;
 
-/** Alat balancing: simulasikan ribuan karier dengan gaya main berbeda. Jalankan main() dari IDE. */
 public class BalanceSim {
     enum Style { SHOOT_ONLY, PASS_SHOOT, SKIP_ALWAYS, TRAINED_PASS_SHOOT }
 

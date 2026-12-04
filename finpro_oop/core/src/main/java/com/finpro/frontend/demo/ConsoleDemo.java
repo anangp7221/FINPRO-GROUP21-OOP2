@@ -19,7 +19,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Random;
 
-/** Tes cepat tanpa UI. Boleh dihapus kalau UI sudah jadi. */
 public class ConsoleDemo {
     public static void main(String[] args) throws Exception {
         Path tmp = Files.createTempDirectory("finpro");

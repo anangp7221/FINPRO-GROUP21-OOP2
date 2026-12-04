@@ -2,12 +2,6 @@ package com.finpro.frontend.story;
 
 import com.finpro.frontend.model.Stat;
 
-/**
- * Satu pilihan di scene cerita. Contoh bikin konten:
- *   StoryChoice.of("Puji rekan", "Rekan senang.", null).withStat(Stat.PASSING, 1)
- *   StoryChoice.of("Minta jatah main", "Pelatih setuju.", "NEXT").requiring(Stat.SHOOTING, 60)
- * nextSceneId = null artinya cerita selesai.
- */
 public record StoryChoice(String label, String resultText, String nextSceneId,
                           Stat stat, int statDelta, int energyDelta,
                           Stat requiredStat, int requiredValue) {

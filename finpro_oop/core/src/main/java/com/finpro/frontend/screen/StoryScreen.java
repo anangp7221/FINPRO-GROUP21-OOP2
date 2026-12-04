@@ -14,7 +14,6 @@ import com.finpro.frontend.ui.UiLayout.StoryLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Menampilkan scene cerita dari StoryManager sampai cerita selesai, lalu menjalankan onDone. */
 public class StoryScreen extends BaseScreen {
     private static final int MAX_CHOICES = 3;
 

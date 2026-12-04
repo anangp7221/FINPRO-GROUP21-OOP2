@@ -16,10 +16,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.zip.CRC32;
 
-/**
- * Simpan/muat Career ke file teks "key=value" + baris checksum CRC32.
- * Save ditulis ke file .tmp dulu lalu dipindah, jadi save lama tidak rusak kalau proses terputus.
- */
 public class SaveManager {
     public static final int VERSION = 1;
     private static final String CHECKSUM_KEY = "checksum=";
@@ -165,7 +161,6 @@ public class SaveManager {
         }
     }
 
-    /** Key baru yang boleh tidak ada (save lama dari sebelum fitur turnamen). */
     private static int readOptionalInt(Map<String, String> data, String key, int min, int max) throws CorruptSaveException {
         return data.containsKey(key) ? readInt(data, key, min, max) : 0;
     }

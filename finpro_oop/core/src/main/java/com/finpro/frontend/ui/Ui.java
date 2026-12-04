@@ -14,24 +14,14 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
-/**
- * Pembantu gambar tingkat rendah: satu SpriteBatch, viewport 1280x720, font, dan fungsi teks.
- * Panel, tombol, dan bar TIDAK digambar dari sini lagi. Semuanya gambar buatanmu (lihat Art + UiLayout).
- * Koordinat virtual 1280x720, titik (0,0) di kiri bawah. Untuk teks, y = tepi ATAS teks.
- *
- * Font: taruh file BitmapFont (.fnt + .png, bisa dibuat dengan Hiero) di assets/fonts/ dengan nama
- * font.fnt (teks biasa), big.fnt (judul), small.fnt (teks kecil). Kalau tidak ada, dipakai font bawaan libGDX.
- */
 public class Ui implements Disposable {
     public static final float W = 1280f;
     public static final float H = 720f;
 
-    /** true kalau font buatanmu pixel art (supaya tidak blur). */
     public static final boolean PIXEL_FONT = true;
 
-    /** Warna layar kosong sebelum gambar dipasang. */
     public static final Color BG = new Color(0f, 0f, 0f, 1f);
-    // Warna TEKS (bukan warna kotak).
+
     public static final Color GREEN = new Color(0.20f, 0.72f, 0.40f, 1f);
     public static final Color GOLD = new Color(0.98f, 0.80f, 0.25f, 1f);
     public static final Color RED = new Color(0.88f, 0.28f, 0.28f, 1f);
@@ -97,7 +87,6 @@ public class Ui implements Disposable {
 
     public void end() { batch.end(); }
 
-    /** Posisi mouse/sentuhan dalam koordinat virtual. */
     public Vector2 mouse() {
         mouse.set(Gdx.input.getX(), Gdx.input.getY());
         return viewport.unproject(mouse);
@@ -118,21 +107,18 @@ public class Ui implements Disposable {
         rect(x + w - t, y, t, h, c);
     }
 
-    /** Lingkaran penuh berpusat di (cx, cy). */
     public void dot(float cx, float cy, float r, Color c) {
         batch.setColor(c);
         batch.draw(discTex, cx - r, cy - r, 2 * r, 2 * r);
         batch.setColor(Color.WHITE);
     }
 
-    /** Cincin (lingkaran kosong) berpusat di (cx, cy). */
     public void ring(float cx, float cy, float r, Color c) {
         batch.setColor(c);
         batch.draw(ringTex, cx - r, cy - r, 2 * r, 2 * r);
         batch.setColor(Color.WHITE);
     }
 
-    /** Garis dari (x1,y1) ke (x2,y2) dengan ketebalan t. */
     public void line(float x1, float y1, float x2, float y2, float t, Color c) {
         float dx = x2 - x1, dy = y2 - y1;
         float len = (float) Math.sqrt(dx * dx + dy * dy);
@@ -160,7 +146,6 @@ public class Ui implements Disposable {
         f.draw(batch, s, x + (width - layout.width) / 2f, y);
     }
 
-    /** Teks dengan pembungkus baris. Mengembalikan tinggi teks yang terpakai. */
     public float textWrapped(BitmapFont f, String s, float x, float y, float width, Color c) {
         f.setColor(Color.WHITE);
         layout.setText(f, s, c, width, Align.left, true);
@@ -168,7 +153,6 @@ public class Ui implements Disposable {
         return layout.height;
     }
 
-    /** Tinggi teks yang akan terpakai oleh textWrapped, tanpa menggambar. */
     public float measureWrapped(BitmapFont f, String s, float width) {
         layout.setText(f, s, Color.WHITE, width, Align.left, true);
         return layout.height;

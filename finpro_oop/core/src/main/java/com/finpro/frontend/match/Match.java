@@ -14,16 +14,9 @@ import com.finpro.frontend.model.Stat;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Match turn-based. Alur dari UI:
- *   1. nextTurn()      -> TurnResult (PLAYER_CHANCE / OPPONENT_ATTACK / BREAK / FULL_TIME)
- *   2. kalau PLAYER_CHANCE: playerAct(Pass/Shoot/DribbleCommand), undoLast(), atau skipChance()
- *   3. ulangi sampai isFinished()
- */
 public class Match {
     public static final int MINUTES_PER_TURN = 5;
     public static final int HALF_LENGTH = 45;
-    /** Energi minimal saat kick-off (ganti ke Player.MAX_ENERGY kalau mau selalu penuh). */
     public static final int MIN_START_ENERGY = 70;
 
     private final Career career;
@@ -174,7 +167,6 @@ public class Match {
             publish(GameEventType.PLAYER_ASSIST, "Assist tercatat untuk " + career.getPlayer().getName() + ".", assists);
         }
         if (!shot) {
-            // pemain melepas bola: rekan setim coba menyelesaikan, peluangnya setengah dari serangan normal
             int chance = clamp(home.getStrategy().scoreChance() - away.getStrategy().defenseRating(), 5, 90) / 2;
             if (random.nextInt(100) < chance) {
                 home.addGoals(1);

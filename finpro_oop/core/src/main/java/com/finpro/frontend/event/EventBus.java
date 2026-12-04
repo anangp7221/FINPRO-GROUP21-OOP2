@@ -3,7 +3,6 @@ package com.finpro.frontend.event;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/** Subject pada Observer pattern. */
 public class EventBus {
     private final List<GameEventListener> listeners = new CopyOnWriteArrayList<>();
 
@@ -20,7 +19,7 @@ public class EventBus {
             try {
                 l.onEvent(event);
             } catch (RuntimeException ex) {
-                // satu listener error tidak boleh merusak listener lain / match
+
                 System.err.println("Listener error pada " + event.type() + ": " + ex);
             }
         }

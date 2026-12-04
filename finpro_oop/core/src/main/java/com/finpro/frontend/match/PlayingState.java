@@ -1,8 +1,7 @@
 package com.finpro.frontend.match;
 
-/** Kerangka satu babak (Template Method): subclass cuma menentukan menit akhir dan state berikutnya. */
 public abstract class PlayingState implements MatchState {
-    /** Persen giliran yang berisi serangan. Sisanya permainan di tengah lapangan tanpa peluang. */
+
     static final int ATTACK_TURN_CHANCE = 55;
 
     protected abstract int endMinute();

@@ -16,7 +16,6 @@ import com.finpro.frontend.tournament.TieOutcome;
 import com.finpro.frontend.tournament.Tournament;
 import java.util.Random;
 
-/** Menyatukan objek yang hidup selama satu karier: cerita, turnamen, match, taktik, riwayat latihan. */
 public class GameSession {
     private final GameManager gm = GameManager.getInstance();
     private final Random random = new Random();
@@ -64,13 +63,12 @@ public class GameSession {
         tactic = Tactic.BALANCED;
         training.clear();
         lastOutcome = null;
-        // karier yang di-load tidak mengulang scene pembuka (mencegah farming stat lewat save/load)
+
         announcedIndex = loaded ? tournament.currentIndex() : -1;
     }
 
     // ---------- alur ronde ----------
 
-    /** Umumkan ronde baru (sekali per ronde). True kalau ada scene cerita yang harus ditampilkan. */
     public boolean announceRoundIfNeeded() {
         if (tournament.isOver()) return false;
         if (announcedIndex != tournament.currentIndex()) {

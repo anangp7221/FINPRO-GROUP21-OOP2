@@ -2,7 +2,6 @@ package com.finpro.frontend.story;
 
 import java.util.List;
 
-/** Teks boleh memakai {nama} untuk nama pemain. */
 public record StoryScene(String id, Speaker speaker, String text, List<StoryChoice> choices) {
     public StoryScene {
         if (choices == null || choices.isEmpty()) {

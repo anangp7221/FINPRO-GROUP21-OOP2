@@ -12,11 +12,6 @@ import com.finpro.frontend.model.Stat;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Format karier: 5 pertandingan Liga Champions.
- * Perempat final 2 leg, semi final 2 leg, final 1 pertandingan.
- * Posisi saat ini diambil dari Career.getWeek() (pekan 1 = match pertama).
- */
 public class Tournament {
     public static final List<Round> ROUNDS = List.of(
         new Round(0, "Perempat Final", 1, 2, true),

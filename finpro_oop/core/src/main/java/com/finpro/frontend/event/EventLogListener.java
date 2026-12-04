@@ -4,14 +4,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Menyimpan log teks semua event untuk ditampilkan di UI. */
 public class EventLogListener implements GameEventListener {
     private final List<String> lines = new ArrayList<>();
 
     @Override
     public void onEvent(GameEvent event) {
         if (event.type() == GameEventType.STORY_SCENE || event.type() == GameEventType.ROUND_INTRO) {
-            return; // teks cerita ditampilkan di layar cerita, bukan di log match
+            return;
         }
         lines.add(event.message());
     }

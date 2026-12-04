@@ -2,7 +2,6 @@ package com.finpro.frontend.match;
 
 import java.util.Random;
 
-/** Tiga strategi bawaan. Mau tambah strategi baru? Cukup bikin class lain yang implement MatchStrategy. */
 public enum Tactic implements MatchStrategy {
     DEFENSIVE("Bertahan", 3, 20, 10),
     BALANCED("Seimbang", 5, 30, 5),

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/** Adu penalti otomatis bila agregat seri. Peluang pemain naik seiring stat SHOOTING. */
 public final class PenaltyShootout {
     public record Result(int playerGoals, int opponentGoals, boolean playerWon, List<String> log) { }
 
@@ -22,7 +21,6 @@ public final class PenaltyShootout {
         int playerChance = playerChance(shootingStat);
         int pg = 0, og = 0, pTaken = 0, oTaken = 0;
 
-        // 5 tendangan pertama, berhenti lebih awal kalau hasil sudah pasti
         for (int i = 1; i <= 5; i++) {
             boolean p = random.nextInt(100) < playerChance;
             pTaken++;
