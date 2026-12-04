@@ -1,8 +1,16 @@
 package com.finpro.frontend.ui;
 
+/**
+ * SEMUA posisi, ukuran, dan nama file gambar UI ada di sini.
+ * Koordinat virtual 1280x720, titik (0,0) di KIRI BAWAH (y naik ke atas).
+ * Selesai menggambar dan ukurannya beda? Ubah angkanya di sini saja, layar lain tidak perlu disentuh.
+ *
+ * Nama gambar = path di assets/images/ tanpa ".png". Contoh "ui/panel_header" -> assets/images/ui/panel_header.png
+ */
 public final class UiLayout {
     private UiLayout() { }
 
+    /** Persegi panjang: x,y = pojok kiri bawah. */
     public record R(float x, float y, float w, float h) {
         public float right() { return x + w; }
         public float top() { return y + h; }
@@ -12,25 +20,25 @@ public final class UiLayout {
 
     public static R at(float x, float y, Size s) { return new R(x, y, s.w(), s.h()); }
 
-    // ---------- ukuran standar tombol  ----------
+    // ---------- ukuran standar tombol (gambar tombol digambar persis segini) ----------
     public static final Size LARGE = new Size(400, 80);
     public static final Size MEDIUM = new Size(340, 60);
     public static final Size SMALL = new Size(200, 60);
     public static final Size CHOICE = new Size(1200, 64);
 
-    // ---------- nama skin tombol  ----------
+    // ---------- nama skin tombol (tiap skin: _normal wajib; _hover, _disabled, _selected opsional) ----------
     public static final String BTN_LARGE = "ui/btn_large";
     public static final String BTN_MEDIUM = "ui/btn_medium";
     public static final String BTN_SMALL = "ui/btn_small";
     public static final String BTN_CHOICE = "ui/btn_choice";
 
-    // ---------- bar ----------
+    // ---------- bar (stat / energi) ----------
     public static final String BAR_FRAME = "ui/bar_frame";
     public static final String BAR_FILL_PASSING = "ui/bar_fill_passing";
     public static final String BAR_FILL_SHOOTING = "ui/bar_fill_shooting";
     public static final String BAR_FILL_STAMINA = "ui/bar_fill_stamina";
     public static final String BAR_FILL_ENERGY = "ui/bar_fill_energy";
-
+    /** Jarak (px) isi bar dari tepi frame bar. */
     public static final float BAR_INSET = 2f;
 
     // ---------- gambar yang dipakai beberapa layar ----------
@@ -47,6 +55,9 @@ public final class UiLayout {
         public static final R BTN_NEW = at(470, 240, MEDIUM);
         public static final R BTN_CONTINUE = at(470, 165, MEDIUM);
         public static final R BTN_QUIT = at(470, 90, MEDIUM);
+        public static final R BTN_ACCOUNT = at(40, 640, SMALL);
+        public static final R BTN_BOARD = at(1040, 640, SMALL);
+        public static final float ACCOUNT_TEXT_X = 260, ACCOUNT_TEXT_Y = 680;
     }
 
     // =====================================================================
@@ -88,6 +99,7 @@ public final class UiLayout {
 
         public static final R ENERGY_BAR = new R(330, 205, 200, 16);
 
+        /** Area lapangan: 105x68 m diregangkan ke kotak ini. */
         public static final R PITCH = new R(40, 235, 900, 300);
 
         public static final R NEXT = at(290, 45, LARGE);
@@ -124,5 +136,25 @@ public final class UiLayout {
         public static final R PANEL = new R(190, 60, 900, 600);           // ui/panel_big
         public static final R AGAIN = at(260, 90, MEDIUM);
         public static final R MENU = at(680, 90, MEDIUM);
+    }
+
+    public static final class LoginLayout {
+        private LoginLayout() { }
+        public static final R USER_FIELD = new R(470, 450, 340, 56);
+        public static final R PASS_FIELD = new R(470, 340, 340, 56);
+        public static final R BTN_LOGIN = at(470, 250, MEDIUM);
+        public static final R BTN_REGISTER = at(470, 175, MEDIUM);
+        public static final R BTN_SKIP = at(470, 100, MEDIUM);
+    }
+
+    public static final class LeaderboardLayout {
+        private LeaderboardLayout() { }
+        public static final R PANEL = new R(190, 60, 900, 600);
+        public static final R BACK = at(440, 90, LARGE);
+        public static final float TITLE_Y = 635;
+        public static final float HEADER_Y = 570;
+        public static final float ROW_Y = 535;
+        public static final float ROW_GAP = 32;
+        public static final float COL_RANK = 230, COL_PLAYER = 280, COL_USER = 540, COL_GOAL = 800, COL_ASSIST = 900;
     }
 }

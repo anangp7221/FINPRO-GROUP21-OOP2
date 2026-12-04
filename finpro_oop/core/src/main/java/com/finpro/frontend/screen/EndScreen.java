@@ -5,17 +5,21 @@ import com.finpro.frontend.Main;
 import com.finpro.frontend.model.Career;
 import com.finpro.frontend.model.CareerRecord;
 import com.finpro.frontend.model.Stat;
+import com.finpro.frontend.net.BackendClient;
 import com.finpro.frontend.tournament.Round;
 import com.finpro.frontend.ui.Ui;
 import com.finpro.frontend.ui.UiButton;
 import com.finpro.frontend.ui.UiLayout;
 import com.finpro.frontend.ui.UiLayout.EndLayout;
 
+/** Akhir karier: juara atau tersingkir, lengkap dengan ringkasan statistik. */
 public class EndScreen extends BaseScreen {
     private final boolean champion;
     private final String title;
     private final String ending;
     private final String playerName;
+    private String scoreStatus = "";
+    private boolean scoreOk;
 
     public EndScreen(Main app) {
         super(app);
@@ -40,6 +44,23 @@ public class EndScreen extends BaseScreen {
             app.showCareer();
         }));
         add(new UiButton("MENU UTAMA", UiLayout.BTN_MEDIUM, "end_menu", EndLayout.MENU, app::showMenu));
+        submitScore();
+    }
+
+    private void submitScore() {
+        BackendClient backend = app.getBackend();
+        if (!backend.isLoggedIn()) {
+            scoreStatus = "Belum login, score tidak dikirim ke leaderboard";
+            scoreOk = false;
+            return;
+        }
+        CareerRecord record = session.getCareer().getRecord();
+        scoreStatus = "Mengirim score...";
+        scoreOk = true;
+        backend.submitScore(playerName, record.getGoals(), record.getAssists(), (ok, message) -> {
+            scoreStatus = message;
+            scoreOk = ok;
+        });
     }
 
     @Override
@@ -59,5 +80,6 @@ public class EndScreen extends BaseScreen {
                 + career.getPlayer().getStat(Stat.SHOOTING) + "  |  Stamina " + career.getPlayer().getStat(Stat.STAMINA), 230, 290, Color.WHITE);
         int minutes = (int) (career.getPlayTimeSeconds() / 60);
         ui.text(ui.small, "Waktu bermain: " + minutes + " menit", 230, 250, Ui.GRAY);
+        ui.text(ui.small, scoreStatus, 230, 215, scoreOk ? Ui.GREEN : Ui.RED);
     }
 }

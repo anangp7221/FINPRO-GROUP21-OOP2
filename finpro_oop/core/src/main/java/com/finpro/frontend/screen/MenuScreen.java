@@ -23,6 +23,8 @@ public class MenuScreen extends BaseScreen {
         add(new UiButton("MULAI KARIER BARU", UiLayout.BTN_MEDIUM, "menu_new", MenuLayout.BTN_NEW, this::startNew));
         continueButton = add(new UiButton("LANJUTKAN", UiLayout.BTN_MEDIUM, "menu_continue", MenuLayout.BTN_CONTINUE, this::loadGame));
         add(new UiButton("KELUAR", UiLayout.BTN_MEDIUM, "menu_quit", MenuLayout.BTN_QUIT, () -> Gdx.app.exit()));
+        add(new UiButton("AKUN", UiLayout.BTN_SMALL, MenuLayout.BTN_ACCOUNT, app::showLogin));
+        add(new UiButton("LEADERBOARD", UiLayout.BTN_SMALL, MenuLayout.BTN_BOARD, app::showLeaderboard));
         continueButton.enabled = session.hasSave();
     }
 
@@ -75,6 +77,8 @@ public class MenuScreen extends BaseScreen {
     protected void draw() {
         art.background(ui, "bg_menu");
         art.image(ui, "logo", MenuLayout.LOGO);
+        String account = app.getBackend().isLoggedIn() ? "Login: " + app.getBackend().getUsername() : "Belum login";
+        ui.text(ui.small, account, MenuLayout.ACCOUNT_TEXT_X, MenuLayout.ACCOUNT_TEXT_Y, Ui.GRAY);
 
         ui.text(ui.small, "Nama pemain", MenuLayout.NAME_LABEL_X, MenuLayout.NAME_LABEL_Y, Ui.GRAY);
         art.image(ui, MenuLayout.NAME_FIELD_IMG, MenuLayout.NAME_FIELD);

@@ -6,8 +6,11 @@ import com.badlogic.gdx.Screen;
 import com.finpro.frontend.app.GameSession;
 import com.finpro.frontend.engine.CareerClock;
 import com.finpro.frontend.engine.GameLoop;
+import com.finpro.frontend.net.BackendClient;
 import com.finpro.frontend.screen.CareerScreen;
 import com.finpro.frontend.screen.EndScreen;
+import com.finpro.frontend.screen.LeaderboardScreen;
+import com.finpro.frontend.screen.LoginScreen;
 import com.finpro.frontend.screen.MatchScreen;
 import com.finpro.frontend.screen.MenuScreen;
 import com.finpro.frontend.screen.ResultScreen;
@@ -24,6 +27,7 @@ public class Main extends Game {
     private Art art;
     private GameSession session;
     private GameLoop clock;
+    private BackendClient backend;
 
     @Override
     public void create() {
@@ -31,7 +35,8 @@ public class Main extends Game {
         art = new Art();
         session = new GameSession();
         clock = new GameLoop(new CareerClock());
-        showMenu();
+        backend = new BackendClient();
+        showLogin();
     }
 
     @Override
@@ -57,10 +62,15 @@ public class Main extends Game {
     public Ui getUi() { return ui; }
     public Art getArt() { return art; }
     public GameSession getSession() { return session; }
+    public BackendClient getBackend() { return backend; }
 
     // ---------- navigasi ----------
 
     public void showMenu() { setScreen(new MenuScreen(this)); }
+
+    public void showLogin() { setScreen(new LoginScreen(this)); }
+
+    public void showLeaderboard() { setScreen(new LeaderboardScreen(this)); }
 
     /** Layar karier. Kalau turnamen sudah selesai ke ending; kalau ada scene pembuka tampilkan dulu. */
     public void showCareer() {
