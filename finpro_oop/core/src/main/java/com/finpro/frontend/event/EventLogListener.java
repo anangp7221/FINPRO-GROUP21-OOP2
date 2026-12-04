@@ -10,6 +10,9 @@ public class EventLogListener implements GameEventListener {
 
     @Override
     public void onEvent(GameEvent event) {
+        if (event.type() == GameEventType.STORY_SCENE || event.type() == GameEventType.ROUND_INTRO) {
+            return; // teks cerita ditampilkan di layar cerita, bukan di log match
+        }
         lines.add(event.message());
     }
 

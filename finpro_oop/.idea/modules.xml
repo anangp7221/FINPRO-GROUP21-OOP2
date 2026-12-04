@@ -2,7 +2,13 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/FINPRO-GROUP21-OOP2.iml" filepath="$PROJECT_DIR$/.idea/FINPRO-GROUP21-OOP2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/finpro_oop.iml" filepath="$PROJECT_DIR$/.idea/modules/finpro_oop.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.iml" filepath="$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.test.iml" filepath="$PROJECT_DIR$/.idea/modules/core/finpro_oop.core.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.iml" filepath="$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.main.iml" filepath="$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.test.iml" filepath="$PROJECT_DIR$/.idea/modules/lwjgl3/finpro_oop.lwjgl3.test.iml" />
     </modules>
   </component>
 </project>

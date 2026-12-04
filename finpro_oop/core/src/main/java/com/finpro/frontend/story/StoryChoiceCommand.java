@@ -4,7 +4,6 @@ import com.finpro.frontend.command.Command;
 import com.finpro.frontend.model.Career;
 import com.finpro.frontend.model.Player;
 
-/** Pilihan cerita sebagai Command, jadi ikut sistem pilihan yang sama (log + undo). */
 public class StoryChoiceCommand implements Command {
     private final Career career;
     private final StoryChoice choice;

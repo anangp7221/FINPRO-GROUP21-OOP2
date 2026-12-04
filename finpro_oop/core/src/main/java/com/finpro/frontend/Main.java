@@ -1,35 +1,112 @@
 package com.finpro.frontend;
 
-import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.Screen;
+import com.finpro.frontend.app.GameSession;
+import com.finpro.frontend.engine.CareerClock;
+import com.finpro.frontend.engine.GameLoop;
+import com.finpro.frontend.screen.CareerScreen;
+import com.finpro.frontend.screen.EndScreen;
+import com.finpro.frontend.screen.MatchScreen;
+import com.finpro.frontend.screen.MenuScreen;
+import com.finpro.frontend.screen.ResultScreen;
+import com.finpro.frontend.screen.StoryScreen;
+import com.finpro.frontend.ui.Art;
+import com.finpro.frontend.ui.Ui;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
-public class Main extends ApplicationAdapter {
-    private SpriteBatch batch;
-    private Texture image;
+/**
+ * Titik masuk game (libGDX). Mengatur perpindahan layar:
+ * Menu -> Karier -> Match -> Hasil -> (Cerita) -> Karier ... -> Ending.
+ */
+public class Main extends Game {
+    private Ui ui;
+    private Art art;
+    private GameSession session;
+    private GameLoop clock;
 
     @Override
     public void create() {
-        batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+        ui = new Ui();
+        art = new Art();
+        session = new GameSession();
+        clock = new GameLoop(new CareerClock());
+        showMenu();
     }
 
     @Override
     public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
+        clock.update(Gdx.graphics.getDeltaTime()); // Game Loop: waktu main karier bertambah tiap frame
+        super.render();
     }
 
+    @Override
+    public void resize(int width, int height) {
+        ui.resize(width, height);
+        super.resize(width, height);
+    }
 
     @Override
     public void dispose() {
-        batch.dispose();
-        image.dispose();
+        Screen current = getScreen();
+        if (current != null) current.dispose();
+        ui.dispose();
+        art.dispose();
     }
+
+    public Ui getUi() { return ui; }
+    public Art getArt() { return art; }
+    public GameSession getSession() { return session; }
+
+    // ---------- navigasi ----------
+
+    public void showMenu() { setScreen(new MenuScreen(this)); }
+
+    /** Layar karier. Kalau turnamen sudah selesai ke ending; kalau ada scene pembuka tampilkan dulu. */
+    public void showCareer() {
+        if (session.getTournament().isOver()) {
+            showEnd();
+            return;
+        }
+        if (session.announceRoundIfNeeded()) {
+            showStory(this::showCareer);
+            return;
+        }
+        setScreen(new CareerScreen(this));
+    }
+
+    public void startMatch() {
+        session.startMatch();
+        showMatch();
+    }
+
+    /** Layar match untuk match yang sedang berjalan (juga dipakai setelah scene cerita di tengah match). */
+    public void showMatch() { setScreen(new MatchScreen(this, session.getMatch())); }
+
+    public void showStory(Runnable onDone) { setScreen(new StoryScreen(this, onDone)); }
+
+    /** Dipanggil saat peluit akhir: hitung hasil tie lalu tampilkan. */
+    public void afterMatch() {
+        session.finishMatch();
+        setScreen(new ResultScreen(this));
+    }
+
+    /** Setelah layar hasil: tampilkan scene cerita yang terpicu (bila ada), lalu lanjut. */
+    public void afterResult() {
+        if (session.getStory().hasActiveScene()) {
+            showStory(this::afterStory);
+        } else {
+            afterStory();
+        }
+    }
+
+    private void afterStory() {
+        if (session.getTournament().isOver()) {
+            showEnd();
+        } else {
+            showCareer();
+        }
+    }
+
+    public void showEnd() { setScreen(new EndScreen(this)); }
 }

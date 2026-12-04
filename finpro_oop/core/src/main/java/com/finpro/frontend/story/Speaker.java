@@ -2,7 +2,6 @@ package com.finpro.frontend.story;
 
 import com.finpro.frontend.content.Roster;
 
-/** Siapa yang bicara di sebuah scene. imageName = nama file potret di assets/images/ (tanpa .png). */
 public enum Speaker {
     NARRATOR("", null),
     COACH(Roster.COACH, "coach"),
