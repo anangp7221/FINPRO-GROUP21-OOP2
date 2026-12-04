@@ -5,8 +5,10 @@ images/bg_match.png
 images/bg_menu.png
 images/bg_story.png
 images/coach.png
+images/journalist.png
 images/logo.png
 images/player.png
+images/teamate.png
 images/ui/README.txt
 images/ui/bar_fill_energy.png
 images/ui/bar_fill_passing.png
