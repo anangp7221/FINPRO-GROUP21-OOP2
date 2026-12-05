@@ -1,4 +1,10 @@
 fonts/README.txt
+fonts/big.fnt
+fonts/big.png
+fonts/font.fnt
+fonts/font.png
+fonts/small.fnt
+fonts/small.png
 images/README.txt
 images/bg_career.png
 images/bg_match.png
@@ -8,7 +14,7 @@ images/coach.png
 images/journalist.png
 images/logo.png
 images/player.png
-images/teamate.png
+images/teammate.png
 images/ui/README.txt
 images/ui/bar_fill_energy.png
 images/ui/bar_fill_passing.png
@@ -33,3 +39,9 @@ images/ui/panel_message.png
 images/ui/panel_small.png
 images/ui/scoreboard.png
 libgdx.png
+music/match.mp3
+music/menu.mp3
+sounds/concede.wav
+sounds/goal.wav
+sounds/kick.mp3
+sounds/whistle.mp3
