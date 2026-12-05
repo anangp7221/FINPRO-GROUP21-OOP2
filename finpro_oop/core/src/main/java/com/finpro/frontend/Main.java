@@ -4,6 +4,7 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.finpro.frontend.app.GameSession;
+import com.finpro.frontend.audio.Audio;
 import com.finpro.frontend.engine.CareerClock;
 import com.finpro.frontend.engine.GameLoop;
 import com.finpro.frontend.net.BackendClient;
@@ -21,6 +22,7 @@ import com.finpro.frontend.ui.Ui;
 public class Main extends Game {
     private Ui ui;
     private Art art;
+    private Audio audio;
     private GameSession session;
     private GameLoop clock;
     private BackendClient backend;
@@ -29,6 +31,7 @@ public class Main extends Game {
     public void create() {
         ui = new Ui();
         art = new Art();
+        audio = new Audio();
         session = new GameSession();
         clock = new GameLoop(new CareerClock());
         backend = new BackendClient();
@@ -53,10 +56,19 @@ public class Main extends Game {
         if (current != null) current.dispose();
         ui.dispose();
         art.dispose();
+        audio.dispose();
+    }
+
+    @Override
+    public void setScreen(Screen screen) {
+        super.setScreen(screen);
+        if (screen instanceof StoryScreen) return;
+        audio.playMusic(screen instanceof MatchScreen ? Audio.MUSIC_MATCH : Audio.MUSIC_MENU);
     }
 
     public Ui getUi() { return ui; }
     public Art getArt() { return art; }
+    public Audio getAudio() { return audio; }
     public GameSession getSession() { return session; }
     public BackendClient getBackend() { return backend; }
 

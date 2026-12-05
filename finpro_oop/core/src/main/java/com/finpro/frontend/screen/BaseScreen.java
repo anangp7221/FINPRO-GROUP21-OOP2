@@ -45,6 +45,7 @@ public abstract class BaseScreen implements Screen {
             Vector2 p = ui.mouse();
             for (UiButton b : new ArrayList<>(buttons)) {
                 if (b.visible && b.enabled && b.contains(p)) {
+                    app.getAudio().click();
                     b.click();
                     return; // layar mungkin sudah berganti
                 }

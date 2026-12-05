@@ -149,7 +149,7 @@ public class PitchSim {
                 if (celebrateTimer > 0) ball.set(celebX, celebY);   // bola nyangkut di gawang
                 else ball.set(W / 2, H / 2);
                 kickTimer -= dt;
-                if (kickTimer <= 0) {
+                if (kickTimer <= 0 && allInPlace()) {
                     mode = Mode.PLAY;
                     holdTimer = 0.5f;
                 }
@@ -184,6 +184,13 @@ public class PitchSim {
         if (i == holder) return tmp.set(W / 2 + (home ? -0.8f : 0.8f), H / 2);
         x = home ? Math.min(x, W / 2 - 3f) : Math.max(x, W / 2 + 3f);
         return tmp.set(x, y);
+    }
+
+    private boolean allInPlace() {
+        for (int i = 0; i < 22; i++) {
+            if (pos[i].dst(kickoffPos(i)) > 0.5f) return false;
+        }
+        return true;
     }
 
     private void findPressers() {

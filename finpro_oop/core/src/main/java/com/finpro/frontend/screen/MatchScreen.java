@@ -60,6 +60,7 @@ public class MatchScreen extends BaseScreen {
     private boolean chanceShown;
     private boolean pickingTarget;
     private boolean pitchHeld;
+    private boolean goalSoundPlayed;
 
     private float celebTimer;
     private boolean celebHome;
@@ -70,6 +71,7 @@ public class MatchScreen extends BaseScreen {
         this.career = match.getCareer();
         this.round = session.getTournament().roundAt(session.getLastRoundIndex());
         this.lastText = match.getMinute() == 0 ? "Peluit kick-off dibunyikan!" : "Pertandingan berlanjut.";
+        if (match.getMinute() == 0) app.getAudio().whistle();
 
         next = add(new UiButton("LANJUT", UiLayout.BTN_LARGE, MatchLayout.NEXT, this::advance));
         finish = add(new UiButton("PELUIT AKHIR", UiLayout.BTN_LARGE, "match_finish", MatchLayout.NEXT, app::afterMatch));
@@ -99,7 +101,10 @@ public class MatchScreen extends BaseScreen {
         } while (guard < 40 && !match.isAwaitingPlayer() && !match.isFinished()
                 && tr.type() != TurnType.BREAK && !(match.getState() instanceof HalfTimeState)
                 && !session.getStory().hasActiveScene());
-        if (wasHalf) pitch.kickoff(false);
+        if (wasHalf) {
+            pitch.kickoff(false);
+            app.getAudio().whistle();
+        }
         checkStory();
     }
 
@@ -124,7 +129,14 @@ public class MatchScreen extends BaseScreen {
     private void shootAction() {
         pickingTarget = false;
         ShootCommand c = new ShootCommand(career, random, match.getShotBonus());
-        if (act(c).success()) pitch.userShoot(c.scored());
+        if (act(c).success()) {
+            app.getAudio().kick();
+            if (c.scored()) {
+                app.getAudio().goal();
+                goalSoundPlayed = true;
+            }
+            pitch.userShoot(c.scored());
+        }
     }
 
     private void dribbleAction() {
@@ -136,7 +148,10 @@ public class MatchScreen extends BaseScreen {
     private void passTo(int target) {
         pickingTarget = false;
         PassCommand c = new PassCommand(career, random, pitch.passRisk(target));
-        if (act(c).success()) pitch.userPass(target, c.succeeded());
+        if (act(c).success()) {
+            app.getAudio().kick();
+            pitch.userPass(target, c.succeeded());
+        }
     }
 
     private void skipChance() {
@@ -159,6 +174,9 @@ public class MatchScreen extends BaseScreen {
     private void startCelebration(boolean home) {
         celebHome = home;
         celebTimer = CELEB_SECONDS;
+        if (!home) app.getAudio().concede();
+        else if (!goalSoundPlayed) app.getAudio().goal();
+        goalSoundPlayed = false;
         UiLayout.R r = MatchLayout.PITCH;
         for (int i = 0; i < 110; i++) {
             Particle p = new Particle();
@@ -235,7 +253,11 @@ public class MatchScreen extends BaseScreen {
         if (!awaiting) { chanceShown = false; pickingTarget = false; }
         boolean ready = awaiting && pitch.isUserReady();
 
-        if ((half || fin) && !pitchHeld) { pitchHeld = true; pitch.hold(); }
+        if ((half || fin) && !pitchHeld) {
+            pitchHeld = true;
+            pitch.hold();
+            app.getAudio().whistle();
+        }
         if (!half && !fin) pitchHeld = false;
 
         if (pickingTarget && ready && Gdx.input.justTouched()) {
