@@ -4,14 +4,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
 
-/**
- * Tombol bergambar. Gambar dicari berurutan:
- *  1. Gambar khusus tombol ini (opsional): ui/btn_<id>_normal (+ _hover, _disabled, _selected).
- *     Kalau ada, teks dianggap sudah ada di gambar, jadi kode tidak menulis label.
- *  2. Gambar skin umum: <skin>_normal (+ _hover, _disabled, _selected), label ditulis kode di tengahnya.
- * Kalau _hover/_disabled/_selected tidak ada, dipakai _normal dengan warna digelapkan/dicerahkan.
- * Klik ditangani BaseScreen; kotak klik = x,y,w,h.
- */
 public class UiButton {
     private static final Color DIM = new Color(0.45f, 0.45f, 0.45f, 1f);
     private static final Color HOVER = new Color(1.18f, 1.18f, 1.18f, 1f);
@@ -28,7 +20,6 @@ public class UiButton {
     public boolean selected = false;
     private final Runnable action;
 
-    /** id boleh null (tombol itu tidak punya gambar khusus). */
     public UiButton(String label, String skin, String id, UiLayout.R r, Runnable action) {
         this.label = label;
         this.skin = skin;

@@ -18,10 +18,6 @@ import com.finpro.frontend.screen.StoryScreen;
 import com.finpro.frontend.ui.Art;
 import com.finpro.frontend.ui.Ui;
 
-/**
- * Titik masuk game (libGDX). Mengatur perpindahan layar:
- * Menu -> Karier -> Match -> Hasil -> (Cerita) -> Karier ... -> Ending.
- */
 public class Main extends Game {
     private Ui ui;
     private Art art;
@@ -41,7 +37,7 @@ public class Main extends Game {
 
     @Override
     public void render() {
-        clock.update(Gdx.graphics.getDeltaTime()); // Game Loop: waktu main karier bertambah tiap frame
+        clock.update(Gdx.graphics.getDeltaTime());
         super.render();
     }
 
@@ -64,7 +60,6 @@ public class Main extends Game {
     public GameSession getSession() { return session; }
     public BackendClient getBackend() { return backend; }
 
-    // ---------- navigasi ----------
 
     public void showMenu() { setScreen(new MenuScreen(this)); }
 
@@ -72,7 +67,6 @@ public class Main extends Game {
 
     public void showLeaderboard() { setScreen(new LeaderboardScreen(this)); }
 
-    /** Layar karier. Kalau turnamen sudah selesai ke ending; kalau ada scene pembuka tampilkan dulu. */
     public void showCareer() {
         if (session.getTournament().isOver()) {
             showEnd();
@@ -90,18 +84,15 @@ public class Main extends Game {
         showMatch();
     }
 
-    /** Layar match untuk match yang sedang berjalan (juga dipakai setelah scene cerita di tengah match). */
     public void showMatch() { setScreen(new MatchScreen(this, session.getMatch())); }
 
     public void showStory(Runnable onDone) { setScreen(new StoryScreen(this, onDone)); }
 
-    /** Dipanggil saat peluit akhir: hitung hasil tie lalu tampilkan. */
     public void afterMatch() {
         session.finishMatch();
         setScreen(new ResultScreen(this));
     }
 
-    /** Setelah layar hasil: tampilkan scene cerita yang terpicu (bila ada), lalu lanjut. */
     public void afterResult() {
         if (session.getStory().hasActiveScene()) {
             showStory(this::afterStory);

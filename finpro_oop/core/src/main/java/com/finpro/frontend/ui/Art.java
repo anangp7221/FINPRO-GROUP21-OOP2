@@ -11,13 +11,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Pemuat dan penggambar semua gambar dari assets/images/NAMA.png (NAMA boleh pakai subfolder, mis. "ui/panel_header").
- * Kode TIDAK pernah menggambar panel/tombol/bar sendiri. Kalau gambarnya belum ada:
- *  - SHOW_PLACEHOLDERS = true  : tampil garis penanda tipis + nama file + ukuran (alat bantu saat kamu menggambar)
- *  - SHOW_PLACEHOLDERS = false : tidak digambar sama sekali (setel false kalau semua gambar sudah jadi)
- * Gambar yang belum ada juga dicetak SEKALI ke console: "[ART] belum ada: ...".
- */
 public class Art implements Disposable {
     public static final boolean SHOW_PLACEHOLDERS = true;
 
@@ -32,7 +25,6 @@ public class Art implements Disposable {
 
     // ---------- pemuatan ----------
 
-    /** Texture bernama itu, atau null kalau filenya belum ada. */
     public Texture get(String name) {
         if (name == null || missing.contains(name)) return null;
         Texture t = cache.get(name);
@@ -63,7 +55,6 @@ public class Art implements Disposable {
 
     // ---------- gambar ----------
 
-    /** Latar layar penuh (1280x720). */
     public void background(Ui ui, String name) {
         Texture t = get(name);
         if (t != null) {
@@ -77,7 +68,6 @@ public class Art implements Disposable {
         }
     }
 
-    /** Gambar apa saja (panel, karakter, ikon) pada posisi dan ukuran tertentu. */
     public void image(Ui ui, String name, float x, float y, float w, float h) {
         Texture t = get(name);
         if (t != null) {
@@ -99,10 +89,6 @@ public class Art implements Disposable {
         }
     }
 
-    /**
-     * Bar: gambar frame, lalu gambar isi yang DIPOTONG (bukan diperkecil) sesuai fraction 0..1.
-     * Isi digambar di dalam frame dengan jarak UiLayout.BAR_INSET dari tepi.
-     */
     public void bar(Ui ui, String frameName, String fillName, float x, float y, float w, float h, float fraction) {
         image(ui, frameName, x, y, w, h);
         float f = Math.max(0f, Math.min(1f, fraction));

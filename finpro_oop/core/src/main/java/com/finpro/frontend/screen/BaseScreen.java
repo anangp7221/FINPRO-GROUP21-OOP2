@@ -12,7 +12,6 @@ import com.finpro.frontend.ui.UiButton;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Kerangka semua layar: siklus update, gambar, dan klik tombol. */
 public abstract class BaseScreen implements Screen {
     protected final Main app;
     protected final Ui ui;

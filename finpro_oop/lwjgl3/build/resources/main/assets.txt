@@ -1,4 +1,10 @@
 fonts/README.txt
+fonts/big.fnt
+fonts/big.png
+fonts/font.fnt
+fonts/font.png
+fonts/small.fnt
+fonts/small.png
 images/README.txt
 images/bg_career.png
 images/bg_match.png

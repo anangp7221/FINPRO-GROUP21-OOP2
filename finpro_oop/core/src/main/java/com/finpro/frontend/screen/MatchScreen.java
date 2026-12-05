@@ -34,14 +34,13 @@ public class MatchScreen extends BaseScreen {
     private static final float CELEB_SECONDS = 2.6f;
     private static final Color GRASS = new Color(0.13f, 0.45f, 0.20f, 1f);
     private static final Color CHALK = new Color(1f, 1f, 1f, 0.7f);
-    private static final Color HOME = new Color(0.90f, 0.30f, 0.30f, 1f); // tim lu: biru
-    private static final Color AWAY = new Color(0.30f, 0.55f, 1f, 1f); // lawan: merah
+    private static final Color HOME = new Color(0.90f, 0.30f, 0.30f, 1f);
+    private static final Color AWAY = new Color(0.30f, 0.55f, 1f, 1f);
 
     private static final Color[] CONFETTI = {
             new Color(0.98f, 0.80f, 0.25f, 1f), new Color(1f, 1f, 1f, 1f), new Color(0.95f, 0.35f, 0.45f, 1f),
             new Color(0.30f, 0.75f, 1f, 1f), new Color(0.45f, 0.90f, 0.45f, 1f), new Color(0.80f, 0.45f, 1f, 1f)};
 
-    /** Satu keping confetti (koordinat virtual layar). */
     private static final class Particle {
         float x, y, vx, vy, life;
         Color color;
@@ -62,7 +61,6 @@ public class MatchScreen extends BaseScreen {
     private boolean pickingTarget;
     private boolean pitchHeld;
 
-    // selebrasi gol
     private float celebTimer;
     private boolean celebHome;
 
@@ -73,7 +71,6 @@ public class MatchScreen extends BaseScreen {
         this.round = session.getTournament().roundAt(session.getLastRoundIndex());
         this.lastText = match.getMinute() == 0 ? "Peluit kick-off dibunyikan!" : "Pertandingan berlanjut.";
 
-        // MULAI BABAK KEDUA labelnya berubah, jadi pakai skin umum (tanpa gambar khusus)
         next = add(new UiButton("LANJUT", UiLayout.BTN_LARGE, MatchLayout.NEXT, this::advance));
         finish = add(new UiButton("PELUIT AKHIR", UiLayout.BTN_LARGE, "match_finish", MatchLayout.NEXT, app::afterMatch));
         pass = add(new UiButton("UMPAN (-5)", UiLayout.BTN_SMALL, "match_pass", MatchLayout.PASS,
@@ -91,9 +88,6 @@ public class MatchScreen extends BaseScreen {
         }
     }
 
-    // ---------- aksi ----------
-
-    /** Dipakai tombol MULAI BABAK KEDUA: maju sampai ada kejadian penting. */
     private void advance() {
         boolean wasHalf = match.getState() instanceof HalfTimeState;
         int guard = 0;
@@ -105,11 +99,10 @@ public class MatchScreen extends BaseScreen {
         } while (guard < 40 && !match.isAwaitingPlayer() && !match.isFinished()
                 && tr.type() != TurnType.BREAK && !(match.getState() instanceof HalfTimeState)
                 && !session.getStory().hasActiveScene());
-        if (wasHalf) pitch.kickoff(false);   // babak kedua: lawan yang kick-off
+        if (wasHalf) pitch.kickoff(false);
         checkStory();
     }
 
-    /** Satu turn otomatis. */
     private void playTurn() {
         int awayBefore = match.getAway().getGoals();
         TurnResult tr = match.nextTurn();
@@ -123,7 +116,7 @@ public class MatchScreen extends BaseScreen {
     private CommandResult act(Command c) {
         CommandResult r = match.playerAct(c);
         lastText = c.getName() + ": " + r.message();
-        turnTimer = -1.5f;   // kasih waktu animasi sebelum turn berikutnya
+        turnTimer = -1.5f;
         checkStory();
         return r;
     }
@@ -140,7 +133,6 @@ public class MatchScreen extends BaseScreen {
         if (act(c).success()) pitch.userDribble(c.won());
     }
 
-    /** Dipanggil saat rekan setim (indeks 1..10, bukan USER) diklik pada mode pilih target. */
     private void passTo(int target) {
         pickingTarget = false;
         PassCommand c = new PassCommand(career, random, pitch.passRisk(target));
@@ -163,8 +155,6 @@ public class MatchScreen extends BaseScreen {
             app.showStory(app::showMatch);
         }
     }
-
-    // ---------- selebrasi gol ----------
 
     private void startCelebration(boolean home) {
         celebHome = home;
@@ -202,17 +192,15 @@ public class MatchScreen extends BaseScreen {
         }
         if (celebTimer <= 0) return;
 
-        float t = CELEB_SECONDS - celebTimer;          // detik sejak gol
+        float t = CELEB_SECONDS - celebTimer;
         Color team = celebHome ? HOME : AWAY;
 
-        // kilatan warna tim di lapangan
         float flash = Math.max(0f, 1f - t / 0.6f) * 0.5f;
         if (flash > 0f) {
             tint.set(team.r, team.g, team.b, flash);
             ui.rect(r.x(), r.y(), r.w(), r.h(), tint);
         }
 
-        // tulisan GOL! muncul membesar lalu berdenyut, memudar di akhir
         float pop = Math.min(1f, t / 0.2f);
         float scale = pop * (1f + 0.12f * MathUtils.sin(t * 10f));
         float alpha = Math.min(1f, celebTimer / 0.5f);
@@ -231,8 +219,6 @@ public class MatchScreen extends BaseScreen {
         ui.textCentered(ui.font, who + " mencetak gol!", r.x(), r.y() + r.h() / 2f - 35f, r.w(), tint);
     }
 
-    // ---------- tampilan ----------
-
     @Override
     protected void update(float dt) {
         pitch.update(dt);
@@ -249,17 +235,14 @@ public class MatchScreen extends BaseScreen {
         if (!awaiting) { chanceShown = false; pickingTarget = false; }
         boolean ready = awaiting && pitch.isUserReady();
 
-        // turun minum / peluit akhir: hentikan simulasi lapangan
         if ((half || fin) && !pitchHeld) { pitchHeld = true; pitch.hold(); }
         if (!half && !fin) pitchHeld = false;
 
-        // klik rekan setim di lapangan untuk umpan
         if (pickingTarget && ready && Gdx.input.justTouched()) {
             int t = hoverTarget(ui.mouse());
             if (t >= 0) passTo(t);
         }
 
-        // jalan otomatis (ditahan selama kick-off / selebrasi)
         if (!awaiting && !fin && !half && !pitch.isKickoff() && !session.getStory().hasActiveScene()) {
             turnTimer += dt;
             if (turnTimer >= TURN_SECONDS) {
@@ -295,7 +278,6 @@ public class MatchScreen extends BaseScreen {
         drawCelebration();
         Player p = career.getPlayer();
 
-        // papan skor
         art.image(ui, MatchLayout.SCOREBOARD_IMG, MatchLayout.SCOREBOARD);
         String score = match.getHome().getName() + "  " + match.getHome().getGoals() + " - "
                 + match.getAway().getGoals() + "  " + match.getAway().getName();
@@ -303,70 +285,63 @@ public class MatchScreen extends BaseScreen {
         ui.textCentered(ui.font, match.getMinute() + "'  |  " + match.getState().getName(), 340, 640, 600, Ui.GOLD);
 
         art.image(ui, MatchLayout.SMALL_IMG, MatchLayout.INFO_LEFT);
-        ui.text(ui.small, round.getName(), 55, 695, Color.WHITE);
-        ui.text(ui.small, round.getVenueLabel() + " vs " + match.getAway().getName(), 55, 668, Ui.GRAY);
-        ui.text(ui.small, "Taktik: " + match.getHome().getStrategy().getName(), 55, 641, Ui.GRAY);
+        ui.text(ui.small, round.getName(), 60, 688, Color.WHITE);
+        ui.text(ui.small, round.getVenueLabel() + " vs " + match.getAway().getName(), 60, 666, Ui.GRAY);
+        ui.text(ui.small, "Taktik: " + match.getHome().getStrategy().getName(), 60, 644, Ui.GRAY);
 
         art.image(ui, MatchLayout.SMALL_IMG, MatchLayout.INFO_RIGHT);
         if (round.legs() == 1) {
-            ui.text(ui.font, "FINAL", 980, 690, Ui.GOLD);
-            ui.text(ui.small, "Satu pertandingan penentu", 980, 660, Ui.GRAY);
+            ui.text(ui.font, "FINAL", 980, 686, Ui.GOLD);
+            ui.text(ui.small, "Satu pertandingan penentu", 980, 656, Ui.GRAY);
         } else if (round.leg() == 1) {
-            ui.text(ui.font, "LEG PERTAMA", 980, 690, Ui.GOLD);
-            ui.text(ui.small, "Agregat dihitung di leg 2", 980, 660, Ui.GRAY);
+            ui.text(ui.font, "LEG PERTAMA", 980, 686, Ui.GOLD);
+            ui.text(ui.small, "Agregat dihitung di leg 2", 980, 656, Ui.GRAY);
         } else {
-            ui.text(ui.font, "AGREGAT", 980, 690, Ui.GOLD);
+            ui.text(ui.font, "AGREGAT", 980, 686, Ui.GOLD);
             ui.text(ui.font, (career.getTieFor() + match.getHome().getGoals()) + " - "
-                    + (career.getTieAgainst() + match.getAway().getGoals()), 980, 660, Color.WHITE);
+                    + (career.getTieAgainst() + match.getAway().getGoals()), 980, 656, Color.WHITE);
         }
 
-        // pesan terakhir
         art.image(ui, MatchLayout.MESSAGE_IMG, MatchLayout.MESSAGE);
-        ui.textWrapped(ui.small, lastText, 355, 583, 570, Color.WHITE);
+        ui.textWrapped(ui.small, lastText, 360, 576, 560, Color.WHITE);
 
-        // log kejadian
         art.image(ui, MatchLayout.LOG_IMG, MatchLayout.LOG);
-        ui.text(ui.small, "KEJADIAN", 975, 590, Ui.GRAY);
+        ui.text(ui.small, "KEJADIAN", 980, 580, Ui.GRAY);
         List<String> log = session.getManager().getEventLog().last(12);
-        float y = 565;
-        // gambar dari yang terbaru supaya kejadian terakhir selalu terlihat, lalu susun ke bawah
+        float y = 554;
         ArrayList<String> shown = new ArrayList<>();
         float used = 0;
         for (int i = log.size() - 1; i >= 0; i--) {
-            float h = ui.measureWrapped(ui.small, log.get(i), 250) + 12;
-            if (used + h > 325) break;
+            float h = ui.measureWrapped(ui.small, log.get(i), 240) + 12;
+            if (used + h > 305) break;
             shown.add(0, log.get(i));
             used += h;
         }
         for (String line : shown) {
-            float h = ui.textWrapped(ui.small, line, 975, y, 250, Color.WHITE);
+            float h = ui.textWrapped(ui.small, line, 980, y, 240, Color.WHITE);
             y -= h + 12;
         }
 
-        // panel aksi
         art.image(ui, MatchLayout.ACTIONS_IMG, MatchLayout.ACTIONS);
         boolean half = match.getState() instanceof HalfTimeState;
         ui.text(ui.font, half ? "TURUN MINUM - ganti taktik bila perlu" : "ENERGI " + p.getEnergy() + "/" + Player.MAX_ENERGY,
-                60, 222, half ? Ui.GOLD : Color.WHITE);
+                65, 206, half ? Ui.GOLD : Color.WHITE);
         if (!half) {
             art.bar(ui, UiLayout.BAR_FRAME, UiLayout.BAR_FILL_ENERGY, MatchLayout.ENERGY_BAR.x(), MatchLayout.ENERGY_BAR.y(),
                     MatchLayout.ENERGY_BAR.w(), MatchLayout.ENERGY_BAR.h(), p.getEnergy() / (float) Player.MAX_ENERGY);
         }
         if (match.isAwaitingPlayer()) {
-            ui.text(ui.font, "PELUANG! Pilih aksimu.", 660, 222, Ui.GOLD);
+            ui.text(ui.font, "PELUANG! Pilih aksimu.", 645, 206, Ui.GOLD);
         }
         if (pickingTarget) {
-            ui.text(ui.small, "Klik rekan setim di lapangan", 660, 195, Ui.GRAY);
+            ui.text(ui.small, "Klik rekan setim di lapangan", 645, 182, Ui.GRAY);
         }
     }
-
-    // ---------- lapangan ----------
 
     private float px(float x) { return MatchLayout.PITCH.x() + x / PitchSim.W * MatchLayout.PITCH.w(); }
 
     private float py(float y) { return MatchLayout.PITCH.y() + y / PitchSim.H * MatchLayout.PITCH.h(); }
 
-    /** Indeks rekan setim (bukan kiper, bukan AMF kita) di bawah mouse, atau -1. */
     private int hoverTarget(Vector2 m) {
         for (int i = 1; i < 11; i++) {
             if (i == PitchSim.USER) continue;
